@@ -20,7 +20,7 @@ namespace CetStudentBook.Controllers
         {
             var books = await _context.Books
                 .Include(b => b.Comments)
-                .Include(b => b.Category) // Kategori adını görmek için ekledik
+                .Include(b => b.Category) 
                 .ToListAsync();
             return View(books);
         }
