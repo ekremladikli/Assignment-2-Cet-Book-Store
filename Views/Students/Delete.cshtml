@@ -1,0 +1,25 @@
+@model CetStudentBook.Models.Student
+@{ ViewData["Title"] = "Öğrenciyi Sil"; }
+
+<div class="container mt-4">
+    <div class="alert alert-danger">
+        <h4>Bu öğrenciyi silmek istediğinize emin misiniz?</h4>
+        <p>Bu işlem geri alınamaz.</p>
+    </div>
+
+    <div class="card shadow-sm p-4">
+        <dl class="row">
+            <dt class="col-sm-3">Tam Adı:</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+
+            <dt class="col-sm-3">E-posta:</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+        </dl>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Evet, Sil</button>
+            <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>

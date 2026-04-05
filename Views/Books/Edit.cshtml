@@ -1,0 +1,86 @@
+@model CetStudentBook.Models.Book
+
+@{
+    ViewData["Title"] = "Kitabı Düzenle";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm p-4">
+        <h2 class="text-warning">Kitabı Düzenle</h2>
+        <p class="text-muted">Kitap bilgilerini buradan güncelleyebilirsiniz.</p>
+        <hr />
+
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+           
+            <input type="hidden" asp-for="Id" />
+
+            <div class="row">
+                <div class="col-md-6">
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="Name" class="control-label fw-bold">Kitap Adı</label>
+                        <input asp-for="Name" class="form-control"/>
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Author" class="control-label fw-bold">Yazar</label>
+                        <input asp-for="Author" class="form-control"/>
+                        <span asp-validation-for="Author" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="PublishDate" class="control-label fw-bold">Yayın Tarihi</label>
+                        <input asp-for="PublishDate" type="date" class="form-control"/>
+                        <span asp-validation-for="PublishDate" class="text-danger"></span>
+                    </div>
+                    
+                </div>
+
+                <div class="col-md-6">
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="PageCount" class="control-label fw-bold">Sayfa Sayısı</label>
+                        <input asp-for="PageCount" class="form-control" type="number" min="1"/>
+                        <span asp-validation-for="PageCount" class="text-danger"></span>
+                    </div>
+
+                   
+                    <div class="form-group mb-3">
+                        <label class="control-label fw-bold">Kategori</label>
+                        <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.CategoryId">
+                            <option value="">-- Kategori Seçin --</option>
+                        </select>
+                        <span asp-validation-for="CategoryId" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Price" class="control-label fw-bold">Fiyat (₺)</label>
+                        <input asp-for="Price" class="form-control" type="number" step="0.01" min="0.01"/>
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+                    
+                </div>
+                
+            </div>
+
+            <div class="form-group mb-3 form-check">
+                <input class="form-check-input" asp-for="IsSecondHand" />
+                <label class="form-check-label fw-bold">İkinci El mi?</label>
+            </div>
+
+            <hr />
+            <div class="form-group d-flex gap-2">
+                <button type="submit" class="btn btn-warning px-4 fw-bold">Güncelle</button>
+                <a asp-action="Index" class="btn btn-secondary px-4">Vazgeç</a>
+            </div>
+            
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

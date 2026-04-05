@@ -1,0 +1,86 @@
+@model IEnumerable<CetStudentBook.Models.Book>
+
+@{
+    ViewData["Title"] = "Kitap Listesi";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6 fw-bold text-dark">Kitap Listesi</h1>
+        <a asp-action="Create" class="btn btn-success shadow-sm">
+            <i class="bi bi-plus-lg"></i> Yeni Kitap Ekle
+        </a>
+    </div>
+
+    
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="row g-0">
+                        <div class="col-sm-5 d-flex align-items-center justify-content-center bg-light rounded-start">
+                            <img src="/images/book.png" class="img-fluid p-3" style="max-height: 200px; object-fit: contain;" alt="kitap">
+                        </div>
+
+                        
+                        <div class="col-sm-7">
+                            <div class="card-body d-flex flex-column h-100">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title fw-bold mb-0">@item.Name</h5>
+                                    <div>
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="text-secondary me-2" title="Düzenle"><small>Düzenle</small></a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="text-danger" title="Sil"><small>Sil</small></a>
+                                    </div>
+                                </div>
+
+                                <p class="text-muted small mb-1">@item.Author</p>
+                                <p class="text-primary fw-bold fs-5">@item.Price.ToString("C")</p>
+
+                                
+                                <div class="bg-light p-2 rounded mb-2" style="max-height: 80px; overflow-y: auto; font-size: 0.8rem;">
+                                    @if (item.Comments != null && item.Comments.Any())
+                                    {
+                                        @foreach (var comment in item.Comments)
+                                        {
+                                            <div class="border-bottom mb-1 pb-1">
+                                                <strong class="text-dark">@(comment.UserName?.Split('@')[0] ?? "Anonim"):</strong>
+                                                <span>@comment.Content</span>
+                                            </div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted italic small">Henüz yorum yok...</span>
+                                    }
+                                    
+                                </div>
+
+                                
+                                <div class="mt-auto">
+                                    <form asp-action="AddComment" method="post" class="mb-2">
+                                        <input type="hidden" name="bookId" value="@item.Id" />
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" name="commentText" class="form-control" placeholder="Yorum yaz..." required>
+                                            <button class="btn btn-outline-primary" type="submit">Gönder</button>
+                                        </div>
+                                    </form>
+                                    <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@item.Id" class="btn btn-success btn-sm w-100 py-2">
+                                        <i class="bi bi-cart-plus"></i> Sepete Ekle
+                                    </a>
+                                </div>
+                                
+                            </div>
+                            
+                        </div>
+                        
+                    </div>
+                    
+                </div>
+                
+            </div>
+        }
+        
+    </div>
+</div>

@@ -1,0 +1,42 @@
+﻿@model IEnumerable<CetStudentBook.Models.Student>
+
+@{
+    ViewData["Title"] = "Öğrenci Listesi";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <h1>Öğrenciler</h1>
+        <a asp-action="Create" class="btn btn-primary">Yeni Öğrenci Ekle</a>
+    </div>
+
+    <table class="table table-hover mt-3">
+        <thead class="table-light">
+        <tr>
+            <th>No</th>
+            <th>Adı</th>
+            <th>Email</th>
+            <th>Doğum Tarihi</th>
+            <th>İşlemler</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.Email</td>
+                <td>@item.DateOfBirth.ToShortDateString()</td>
+                <td>
+                    <div class="btn-group">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Detay</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

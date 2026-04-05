@@ -1,0 +1,39 @@
+@model IEnumerable<CetStudentBook.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Alışveriş Sepetim";
+}
+
+<h1>Sepetim</h1>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Kitap Adı</th>
+        <th>Adet</th>
+        <th>Birim Fiyat</th>
+        <th>Toplam</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Book?.Name</td>
+            <td>@item.Quantity</td>
+            <td>@item.Price.ToString("C")</td>
+            <td>@((item.Quantity * item.Price).ToString("C"))</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<div class="text-end">
+    
+    <h4>Genel Toplam: @Model.Sum(x => x.Quantity * x.Price).ToString("C")</h4>
+    
+    <form asp-action="Purchase" method="post">
+        <button type="submit" class="btn btn-success btn-lg">Satın Al</button>
+    </form>
+    
+</div>
